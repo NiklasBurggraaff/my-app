@@ -1,0 +1,18 @@
+[build]
+base = "."
+command = "pnpm --filter website run deploy"
+publish = "apps/website/dist"
+
+[build.environment]
+NODE_VERSION = "24"
+
+[context.deploy-preview]
+command = "pnpm --filter website run build"
+
+[context.deploy-preview.environment]
+VITE_CONVEX_URL = "https://nautical-okapi-910.convex.cloud"
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200

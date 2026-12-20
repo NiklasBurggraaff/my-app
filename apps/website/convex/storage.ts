@@ -1,9 +1,11 @@
+import { requireOwner } from "./owner";
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 
 export const list = query({
   args: { includeFinished: v.optional(v.boolean()) },
   handler: async (ctx, { includeFinished }) => {
+    await requireOwner(ctx);
     const rows = await ctx.db.query("storage").collect();
     const filtered = includeFinished ? rows : rows.filter((r) => !r.finished);
     const withIngredients = await Promise.all(
@@ -28,6 +30,7 @@ export const add = mutation({
     expDate: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await requireOwner(ctx);
     return ctx.db.insert("storage", {
       ...args,
       addedAt: Date.now(),
@@ -39,6 +42,7 @@ export const add = mutation({
 export const markFinished = mutation({
   args: { id: v.id("storage") },
   handler: async (ctx, { id }) => {
+    await requireOwner(ctx);
     await ctx.db.patch(id, { finished: true });
   },
 });
@@ -46,6 +50,7 @@ export const markFinished = mutation({
 export const remove = mutation({
   args: { id: v.id("storage") },
   handler: async (ctx, { id }) => {
+    await requireOwner(ctx);
     await ctx.db.delete(id);
   },
 });
@@ -53,6 +58,7 @@ export const remove = mutation({
 export const updateQuantity = mutation({
   args: { id: v.id("storage"), quantity: v.number() },
   handler: async (ctx, { id, quantity }) => {
+    await requireOwner(ctx);
     if (quantity <= 0) {
       await ctx.db.patch(id, { finished: true, quantity: 0 });
     } else {
