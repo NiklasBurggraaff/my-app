@@ -1,14 +1,9 @@
 {
   "name": "my-app",
-  "version": "0.0.0",
   "private": true,
-  "type": "module",
   "scripts": {
-    "ready": "vp check && vp run -r test && vp run -r build",
-    "dev": "cd apps/website && npm run dev:full"
-  },
-  "devDependencies": {
-    "vite-plus": "catalog:"
+    "dev": "pnpm --filter website run dev:full",
+    "build": "pnpm --filter website run build"
   },
   "engines": {
     "node": ">=22.12.0"
