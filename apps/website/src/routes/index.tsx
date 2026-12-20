@@ -74,22 +74,64 @@ function Home() {
 
           setStatus("Checking access…");
           const client = new ConvexClient(convexUrl);
+          let sessionClosed = false;
+          let tokenUnavailable = false;
+          const timeout = window.setTimeout(() => {
+            setStatus("Convex did not respond. Check your connection and reload to retry.");
+          }, 15_000);
+          const reportStatus = (message: string) => {
+            if (sessionClosed) return;
+            window.clearTimeout(timeout);
+            setStatus(message);
+          };
+
           client.setAuth(
-            ({ forceRefreshToken }) =>
-              session.getToken({ template: "convex", skipCache: forceRefreshToken }),
+            async ({ forceRefreshToken }) => {
+              try {
+                const token = await session.getToken({
+                  template: "convex",
+                  skipCache: forceRefreshToken,
+                });
+                if (token) {
+                  tokenUnavailable = false;
+                  return token;
+                }
+              } catch (error) {
+                console.error("Could not get a Convex token from Clerk", error);
+              }
+
+              tokenUnavailable = true;
+              reportStatus(
+                'Clerk could not issue a token for Convex. Check that the "convex" JWT template is enabled in this Clerk instance.',
+              );
+              return null;
+            },
             (authenticated) => {
-              if (!authenticated) setStatus("Convex could not verify your Clerk session.");
+              if (!authenticated && !tokenUnavailable) {
+                reportStatus(
+                  "Convex rejected the Clerk token. Check the issuer configured in Convex.",
+                );
+              }
             },
           );
 
           const unsubscribe = client.onUpdate(
             api.health.check,
             {},
-            () => setStatus("Connected to Convex"),
-            () => setStatus("Access check failed. Check your Clerk and Convex configuration."),
+            () => reportStatus("Connected to Convex"),
+            (error) => {
+              console.error("Convex access check failed", error);
+              if (!tokenUnavailable) {
+                reportStatus(
+                  "Access check failed. Verify that this Clerk account is the configured Convex owner.",
+                );
+              }
+            },
           );
 
           closeSession = () => {
+            sessionClosed = true;
+            window.clearTimeout(timeout);
             unsubscribe();
             void client.close();
             clerk.unmountUserButton(account);
