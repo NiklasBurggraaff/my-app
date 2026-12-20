@@ -8,6 +8,10 @@
  * @module
  */
 
+import type * as foodSearch from "../foodSearch.js";
+import type * as ingredients from "../ingredients.js";
+import type * as meals from "../meals.js";
+import type * as storage from "../storage.js";
 import type * as todos from "../todos.js";
 
 import type {
@@ -17,6 +21,10 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  foodSearch: typeof foodSearch;
+  ingredients: typeof ingredients;
+  meals: typeof meals;
+  storage: typeof storage;
   todos: typeof todos;
 }>;
 
