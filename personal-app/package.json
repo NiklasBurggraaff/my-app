@@ -1,0 +1,25 @@
+{
+  "name": "personal-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc --noEmit",
+    "dev:full": "convex dev --start vite"
+  },
+  "dependencies": {
+    "@tanstack/solid-router": "^1.170.44",
+    "convex": "^1.52.0",
+    "solid-js": "^1.9.21"
+  },
+  "devDependencies": {
+    "@tanstack/router-plugin": "^1.170.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vite-plugin-solid": "^2.11.17"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
