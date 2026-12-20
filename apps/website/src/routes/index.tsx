@@ -88,8 +88,9 @@ function Home() {
           client.setAuth(
             async ({ forceRefreshToken }) => {
               try {
+                const audience = session.lastActiveToken?.jwt?.claims.aud;
                 const token = await session.getToken({
-                  template: "convex",
+                  template: audience === "convex" ? undefined : "convex",
                   skipCache: forceRefreshToken,
                 });
                 if (token) {
@@ -102,7 +103,7 @@ function Home() {
 
               tokenUnavailable = true;
               reportStatus(
-                'Clerk could not issue a token for Convex. Check that the "convex" JWT template is enabled in this Clerk instance.',
+                "Clerk could not issue a token for Convex. Check that the Convex integration is active in this Clerk instance, then sign in again.",
               );
               return null;
             },
