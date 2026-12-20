@@ -1,6 +1,6 @@
 [build]
 base = "."
-command = "pnpm --filter website deploy"
+command = "pnpm --filter website run deploy"
 publish = "apps/website/dist"
 
 [build.environment]
