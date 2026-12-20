@@ -1,4 +1,5 @@
-"use node";
+import { requireOwner } from "./owner";
+("use node");
 import { v } from "convex/values";
 import { action } from "./_generated/server";
 
@@ -17,7 +18,8 @@ type OFFProduct = {
 
 export const search = action({
   args: { query: v.string() },
-  handler: async (_ctx, { query }) => {
+  handler: async (ctx, { query }) => {
+    await requireOwner(ctx);
     if (!query.trim()) return [];
     const url = new URL("https://world.openfoodfacts.org/cgi/search.pl");
     url.searchParams.set("search_terms", query);

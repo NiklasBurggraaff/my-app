@@ -1,9 +1,11 @@
+import { requireOwner } from "./owner";
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 
 export const list = query({
   args: { search: v.optional(v.string()) },
   handler: async (ctx, { search }) => {
+    await requireOwner(ctx);
     const all = await ctx.db.query("ingredients").collect();
     const q = (search ?? "").trim().toLowerCase();
     return q
@@ -15,6 +17,7 @@ export const list = query({
 export const get = query({
   args: { id: v.id("ingredients") },
   handler: async (ctx, { id }) => {
+    await requireOwner(ctx);
     const ing = await ctx.db.get(id);
     if (!ing) return null;
     const nutrition = await ctx.db
@@ -45,6 +48,7 @@ export const create = mutation({
     ),
   },
   handler: async (ctx, args) => {
+    await requireOwner(ctx);
     const { nutrition, ...rest } = args;
     const id = await ctx.db.insert("ingredients", rest);
     if (nutrition) {
@@ -57,6 +61,7 @@ export const create = mutation({
 export const toggleStaple = mutation({
   args: { id: v.id("ingredients") },
   handler: async (ctx, { id }) => {
+    await requireOwner(ctx);
     const ing = await ctx.db.get(id);
     if (!ing) return;
     await ctx.db.patch(id, { isStaple: !ing.isStaple });

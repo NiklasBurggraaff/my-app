@@ -9,8 +9,10 @@
  */
 
 import type * as foodSearch from "../foodSearch.js";
+import type * as health from "../health.js";
 import type * as ingredients from "../ingredients.js";
 import type * as meals from "../meals.js";
+import type * as owner from "../owner.js";
 import type * as storage from "../storage.js";
 import type * as todos from "../todos.js";
 
@@ -22,8 +24,10 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   foodSearch: typeof foodSearch;
+  health: typeof health;
   ingredients: typeof ingredients;
   meals: typeof meals;
+  owner: typeof owner;
   storage: typeof storage;
   todos: typeof todos;
 }>;

@@ -1,9 +1,11 @@
+import { requireOwner } from "./owner";
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 
 export const listForDay = query({
   args: { dayStart: v.number(), dayEnd: v.number() },
   handler: async (ctx, { dayStart, dayEnd }) => {
+    await requireOwner(ctx);
     const meals = await ctx.db
       .query("meals")
       .withIndex("by_eatenAt", (q) => q.gte("eatenAt", dayStart).lt("eatenAt", dayEnd))
@@ -55,6 +57,7 @@ export const create = mutation({
     rawKcal: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
+    await requireOwner(ctx);
     const { items, ...mealFields } = args;
     const mealId = await ctx.db.insert("meals", mealFields);
     for (const it of items) {
@@ -83,6 +86,7 @@ export const create = mutation({
 export const remove = mutation({
   args: { id: v.id("meals") },
   handler: async (ctx, { id }) => {
+    await requireOwner(ctx);
     const items = await ctx.db
       .query("mealIngredients")
       .withIndex("by_meal", (q) => q.eq("mealId", id))

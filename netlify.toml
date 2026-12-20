@@ -1,0 +1,12 @@
+[build]
+base = "."
+command = "pnpm --filter website deploy"
+publish = "apps/website/dist"
+
+[build.environment]
+NODE_VERSION = "24"
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200

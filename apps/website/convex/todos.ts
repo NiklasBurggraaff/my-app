@@ -1,9 +1,11 @@
+import { requireOwner } from "./owner";
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 
 export const list = query({
   args: {},
   handler: async (ctx) => {
+    await requireOwner(ctx);
     return await ctx.db.query("todos").withIndex("by_creation_time").order("desc").collect();
   },
 });
@@ -11,6 +13,7 @@ export const list = query({
 export const add = mutation({
   args: { text: v.string() },
   handler: async (ctx, args) => {
+    await requireOwner(ctx);
     return await ctx.db.insert("todos", {
       text: args.text,
       completed: false,
@@ -21,6 +24,7 @@ export const add = mutation({
 export const toggle = mutation({
   args: { id: v.id("todos") },
   handler: async (ctx, args) => {
+    await requireOwner(ctx);
     const todo = await ctx.db.get(args.id);
     if (!todo) {
       throw new Error("Todo not found");
@@ -34,6 +38,7 @@ export const toggle = mutation({
 export const remove = mutation({
   args: { id: v.id("todos") },
   handler: async (ctx, args) => {
+    await requireOwner(ctx);
     return await ctx.db.delete(args.id);
   },
 });
