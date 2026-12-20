@@ -8,7 +8,7 @@
     "build": "vite build && tsc --noEmit",
     "dev:full": "convex dev --start vite",
     "dev:convex": "convex dev",
-    "deploy": "convex deploy --cmd-url-env-var-name VITE_CONVEX_URL --cmd \"npm run build\""
+    "deploy": "convex deploy --cmd-url-env-var-name VITE_CONVEX_URL --cmd \"pnpm run build\""
   },
   "dependencies": {
     "@clerk/clerk-js": "^5",

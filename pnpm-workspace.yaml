@@ -1,28 +1,10 @@
 packages:
   - apps/*
-  - packages/*
-  - tools/*
 
-catalogMode: prefer
-
-catalog:
-  "@types/node": ^24
-  typescript: ^5
-  vitest: npm:@voidzero-dev/vite-plus-test@latest
-  vite-plus: latest
-overrides:
-  vitest: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: "*"
-    vitest: "*"
 allowBuilds:
   "@clerk/shared": true
-  core-js: true
-  esbuild: true
   browser-tabs-lock: false
   bufferutil: false
+  core-js: true
+  esbuild: true
   utf-8-validate: false
